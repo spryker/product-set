@@ -183,6 +183,10 @@ class UpdateProductSetTest extends Unit
         // Assert
         $actualProductSetTransfer = $this->tester->getFacade()->findProductSet($productSetTransfer);
         $this->assertCount(1, $actualProductSetTransfer->getImageSets(), 'ProductSet should have expected number of ProductImageSets.');
+
+        // UUID is generated on persistence and is not part of what this test asserts.
+        $actualProductSetTransfer->getImageSets()[0]->setUuid(null);
+
         $this->assertEquals(
             $productSetTransfer->getImageSets()[0]->toArray(),
             $actualProductSetTransfer->getImageSets()[0]->toArray(),
@@ -223,6 +227,8 @@ class UpdateProductSetTest extends Unit
         $this->assertSame($productAbstractTransfer3->getIdProductAbstract(), $productSetTransfer->getIdProductAbstracts()[2], 'Product #3 should be in position 3.');
 
         $actualProductSetTransfer = $this->tester->getFacade()->findProductSet($productSetTransfer);
+        $this->resetImageSetUuids($actualProductSetTransfer);
+
         $this->assertEquals($productSetTransfer->toArray(), $actualProductSetTransfer->toArray(), 'Persisted ProductSet should match with returned values.');
 
         $this->tester->assertTouchActive(ProductSetConfig::RESOURCE_TYPE_PRODUCT_SET, $productSetTransfer->getIdProductSet(), 'ProductSet should have been touched as active.');
@@ -261,6 +267,8 @@ class UpdateProductSetTest extends Unit
         $this->assertSame($productAbstractTransfer3->getIdProductAbstract(), $productSetTransfer->getIdProductAbstracts()[1], 'Product #3 should be in position 2.');
 
         $actualProductSetTransfer = $this->tester->getFacade()->findProductSet($productSetTransfer);
+        $this->resetImageSetUuids($actualProductSetTransfer);
+
         $this->assertEquals($productSetTransfer->toArray(), $actualProductSetTransfer->toArray(), 'Persisted ProductSet should match with returned values.');
 
         $this->tester->assertTouchActive(ProductSetConfig::RESOURCE_TYPE_PRODUCT_SET, $productSetTransfer->getIdProductSet(), 'ProductSet should have been touched as active.');
@@ -304,5 +312,17 @@ class UpdateProductSetTest extends Unit
         );
 
         $this->tester->assertTouchActive(ProductSetConfig::RESOURCE_TYPE_PRODUCT_SET, $productSetTransfer->getIdProductSet(), 'ProductSet should have been touched as active.');
+    }
+
+    /**
+     * UUID is generated on persistence and is not part of what these tests assert.
+     *
+     * @return void
+     */
+    protected function resetImageSetUuids(ProductSetTransfer $productSetTransfer): void
+    {
+        foreach ($productSetTransfer->getImageSets() as $productImageSetTransfer) {
+            $productImageSetTransfer->setUuid(null);
+        }
     }
 }

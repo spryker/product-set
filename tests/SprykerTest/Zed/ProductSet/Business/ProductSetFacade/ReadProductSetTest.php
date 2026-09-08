@@ -103,6 +103,10 @@ class ReadProductSetTest extends Unit
 
         // Assert
         $this->assertCount(1, $actualProductSetTransfer->getImageSets(), 'ProductSet should have expected number of ProductImageSets.');
+
+        // UUID is generated on persistence and is not part of what this test asserts.
+        $actualProductSetTransfer->getImageSets()[0]->setUuid(null);
+
         $this->assertEquals(
             $productSetTransfer->getImageSets()[0]->toArray(),
             $actualProductSetTransfer->getImageSets()[0]->toArray(),
