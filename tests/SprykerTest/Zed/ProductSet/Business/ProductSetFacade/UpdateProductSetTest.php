@@ -12,6 +12,7 @@ use Codeception\Test\Unit;
 use Generated\Shared\DataBuilder\ProductImageSetBuilder;
 use Generated\Shared\DataBuilder\ProductSetBuilder;
 use Generated\Shared\DataBuilder\ProductSetDataBuilder;
+use Generated\Shared\Transfer\LocaleTransfer;
 use Generated\Shared\Transfer\LocalizedProductSetTransfer;
 use Generated\Shared\Transfer\ProductSetTransfer;
 use Spryker\Shared\ProductSet\ProductSetConfig;
@@ -123,9 +124,10 @@ class UpdateProductSetTest extends Unit
     public function testUpdateProductSetUpdatesNewUrlForLocale(): void
     {
         // Arrange
-        $productSetTransfer = $this->tester->generateProductSetTransfer();
+        $initialLocaleTransfer = $this->tester->haveLocale([LocaleTransfer::LOCALE_NAME => 'aa_AA']);
+        $productSetTransfer = $this->tester->generateProductSetTransfer([], $initialLocaleTransfer);
         $productSetTransfer = $this->tester->getFacade()->createProductSet($productSetTransfer);
-        $localeTransfer = $this->tester->haveLocale();
+        $localeTransfer = $this->tester->haveLocale([LocaleTransfer::LOCALE_NAME => 'bb_BB']);
         $updatedProductSetDataTransfer = (new ProductSetDataBuilder())->build();
         $updatedProductSetDataTransfer->setFkProductSet($productSetTransfer->getIdProductSet());
         $updatedProductSetDataTransfer->setFkLocale($localeTransfer->getIdLocale());
