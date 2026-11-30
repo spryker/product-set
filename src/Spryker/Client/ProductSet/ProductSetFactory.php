@@ -11,6 +11,8 @@ use Spryker\Client\Kernel\AbstractFactory;
 use Spryker\Client\ProductSet\KeyBuilder\ProductSetResourceKeyBuilder;
 use Spryker\Client\ProductSet\Mapper\ProductSetStorageMapper;
 use Spryker\Client\ProductSet\Plugin\Elasticsearch\Query\ProductSetListQueryPlugin;
+use Spryker\Client\ProductSet\ResultFormatter\ProductSetListResultFormatter;
+use Spryker\Client\ProductSet\ResultFormatter\ProductSetListResultFormatterInterface;
 use Spryker\Client\ProductSet\Storage\ProductSetStorage;
 
 class ProductSetFactory extends AbstractFactory
@@ -99,5 +101,10 @@ class ProductSetFactory extends AbstractFactory
     public function getLocaleClient()
     {
         return $this->getProvidedDependency(ProductSetDependencyProvider::CLIENT_LOCALE);
+    }
+
+    public function createProductSetListResultFormatter(): ProductSetListResultFormatterInterface
+    {
+        return new ProductSetListResultFormatter($this->createProductSetStorageMapper());
     }
 }
